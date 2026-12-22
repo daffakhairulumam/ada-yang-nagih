@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat, sidang PKL-mu selesai</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;color:#f3f5ff;font:16px/1.6 Nunito,sans-serif;background:radial-gradient(circle at 50% 110%,#e0609a,#8f1d55 70%) #8f1d55 fixed}
+main{position:relative;z-index:1;width:100%;max-width:440px;text-align:center;perspective:1200px}
+h1{font:600 1.8rem/1.2 Fraunces,serif;margin:0 0 10px}
+#cover{background:#e8488f;box-shadow:0 20px 45px #0005;border-left:14px solid #ffd1e6;border-radius:6px 18px 18px 6px;padding:40px 26px;transform-origin:left;transition:.9s}
+#cover.go{transform:rotateY(-105deg);opacity:0}
+button,a.btn{display:inline-block;font:700 .95rem Nunito,sans-serif;background:#ffd1e6;color:#7a1246;border:0;border-radius:99px;padding:10px 18px;margin:6px 3px;cursor:pointer;text-decoration:none}
+#art{width:100%;aspect-ratio:4/5;animation:sway 5s ease-in-out infinite alternate;transform-origin:50% 95%}
+@keyframes sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#art{animation:none}#cover{transition:none}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section id="cover"><h1>Ada Hadiah Kecil Buat Kamu Nihhh Kakssss.</h1><p>Selamat 1/3 udah terlewati yaaa. Coba buka, ada sesuatu buat kamu nichhh kakssss</p><button id="open">Buka hadiah</button></section>
+<section id="inside" hidden>
+<h1>Selamat, sidangnya sudah selesai!</h1>
+<canvas id="art" width="520" height="650" role="img" aria-label="Buket bunga lily"></canvas>
+<p>capeknya magang karna ada megaa, nyusun laporan, revisi, sampai deg degan di depan penguji, semuanyaa udahh kamu lewatii. I am proud of you, nadaaa. karna kamu sering jadi mood booster aku, jadi hari ini gantian aku yang bikin kamu seneng congratssss yaaaaa.</p>
+<p>kapan kapan kita rayain langsung, ya? aku yg traktir.</p>
+<p>sambil lihat bunganya, coba putar A Sky Full of Stars dari Coldplay yaaa</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,r=Math.random;
+function bouquet(){const W=520,H=650,o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d',{willReadFrequently:true});
+g.lineCap='round';
+for(let i=0;i<46;i++){const x=110+r()*300,y=330+r()*180;g.strokeStyle=['#3f9b52','#6cc46a','#2f7d46'][i%3];g.lineWidth=6+r()*7;g.beginPath();g.moveTo(260,630);g.quadraticCurveTo((260+x)/2+(r()-.5)*90,(630+y)/2,x,y);g.stroke()}
+const lily=(x,y,R,c,tip,rot)=>{g.save();g.translate(x,y);g.rotate(rot);
+for(const k of [0,2,4,1,3,5]){g.save();g.rotate(k*Math.PI/3);const gr=g.createLinearGradient(0,0,0,-R);gr.addColorStop(0,tip);gr.addColorStop(.55,c);gr.addColorStop(1,tip);g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-R*.5,-R*.3,-R*.3,-R*.8,0,-R);g.bezierCurveTo(R*.3,-R*.8,R*.5,-R*.3,0,0);g.fill();g.strokeStyle='#7a1246';g.lineWidth=3;g.stroke();g.strokeStyle='#fff9';g.lineWidth=4;g.beginPath();g.moveTo(0,-8);g.lineTo(0,-R*.8);g.stroke();g.restore()}
+for(let i=0;i<5;i++){const a=i*1.256,px=Math.cos(a)*R*.42,py=Math.sin(a)*R*.42;g.strokeStyle='#ffe58a';g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(px,py);g.stroke();g.fillStyle='#8a3b12';g.beginPath();g.arc(px,py,7,0,7);g.fill()}g.restore()};
+[[260,105,92,'#f4f1ff','#c9b8ff',.2],[135,185,95,'#ffd23f','#ff9f1c',-.3],[390,190,95,'#e8489a','#9d1f68',.4],[95,310,88,'#c98bff','#7b3fd1',.1],[425,320,90,'#d92e3f','#7d0f22',-.2],[180,385,95,'#ffe066','#f5a300',.5],[350,390,98,'#ffd9e8','#f78fbc',.1],[262,215,118,'#ff3b4e','#a80f2a',0],[265,350,100,'#ffc0a8','#ff7a59',.35]].forEach(f=>lily(...f));
+const d=g.getImageData(0,0,W,H).data,P=[],ch='@#%*+=:';
+for(let y=4;y<H;y+=7)for(let x=3;x<W;x+=6){const i=(y*W+x)*4;if(d[i+3]>120)P.push({x,y,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,t:ch[(r()*7)|0],k:(H-y)/H*.75+r()*.25})}
+P.sort((a,b)=>a.k-b.k);
+const a=$('art').getContext('2d');a.font='bold 10px monospace';a.textAlign='center';a.textBaseline='middle';
+let i=0;const step=()=>{const n=calm?P.length:Math.ceil(P.length/150);for(const p of P.slice(i,i+=n)){a.fillStyle=p.c;a.fillText(p.t,p.x,p.y)}
+if(i<P.length)requestAnimationFrame(step);else if(!calm)setInterval(()=>{for(let j=0;j<25;j++){const p=P[(r()*P.length)|0];a.fillStyle='#fff';a.fillText('*',p.x,p.y);setTimeout(()=>{a.clearRect(p.x-3,p.y-3.5,6,7);a.fillStyle=p.c;a.fillText(p.t,p.x,p.y)},350)}},300)};step()}
+const c=$('sky'),x=c.getContext('2d');let S=[],W,H,t=0,party=false;
+const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
+const stars=Array.from({length:90},()=>[r(),r(),r()*6]);
+function boom(){const bx=W*(.1+r()*.8),by=H*(.08+r()*.35),h=r()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=2+r()*3;S.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+function loop(){t++;x.clearRect(0,0,W,H);for(const [a,b,o] of stars){x.fillStyle=`rgba(255,255,255,${.35+.35*Math.sin(t/25+o)})`;x.fillRect(a*W,b*H,2,2)}
+if(party&&t%35==0)boom();for(const p of S){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.05;p.l-=.014;x.fillStyle=`hsla(${p.h},100%,80%,${Math.max(p.l,0)})`;x.fillRect(p.x,p.y,3,3)}
+S=S.filter(p=>p.l>0);requestAnimationFrame(loop)}
+if(!calm)loop();
+let audio;
+function music(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=new A();
+const top=[740,659,587,554,494,440,494,554,587,554,494,440,392,370,392,330],low=[147,110,123,92.5,98,73.4,98,110];
+const note=(f,t,d,v)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)};
+const play=()=>{const s=audio.currentTime+.05;top.forEach((f,i)=>note(f,s+i*.8,1.4,.14));low.concat(low).forEach((f,i)=>{note(f,s+i*.8,1.2,.12);[2,2.52,3].forEach((m,j)=>note(f*m,s+i*.8+(j+1)*.2,.6,.04))})};
+play();setInterval(play,12800)}
+
+function confetti(){if(calm)return;const e=['💖','🌸','🎉','✨','🎀','💐'];for(let i=0;i<90;i++){const d=document.createElement('span');d.textContent=e[i%6];d.style.cssText=`position:fixed;left:${r()*100}vw;top:-40px;font-size:${14+r()*22}px;pointer-events:none;z-index:3`;document.body.appendChild(d);
+d.animate([{transform:'translate(0,0)'},{transform:`translate(${(r()-.5)*160}px,${innerHeight+80}px) rotate(${(r()-.5)*720}deg)`}],{duration:2500+r()*2500,delay:r()*1500,fill:'backwards'}).onfinish=()=>d.remove()}
+for(let i=0;i<14;i++)setTimeout(boom,i*220)}
+$('open').onclick=()=>{confetti();$('open').disabled=true;$('cover').classList.add('go');setTimeout(()=>{$('cover').hidden=true;$('inside').hidden=false;party=true;bouquet()},calm?0:900)};
+</script></body></html>
